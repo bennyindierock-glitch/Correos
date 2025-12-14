@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de Email - Agradecimiento</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    :root{
+      --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --card: #ffffff;
+      --card-secondary: #f8f9fc;
+      --accent: #667eea;
+      --accent-dark: #5568d3;
+      --text-primary: #1a202c;
+      --text-secondary: #718096;
+      --border: #e2e8f0;
+      --success: #48bb78;
+      --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body{
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container{
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    
+    .card{
+      background: var(--card);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .header::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #764ba2);
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+    
+    h1{
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    p.lead{
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    form{
+      display: grid;
+      gap: 24px;
+    }
+    
+    .form-section {
+      background: var(--card-secondary);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .row{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    label{
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    input[type="text"], textarea, select{
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+    
+    input[type="text"]:focus, 
+    textarea:focus, 
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+    
+    textarea{
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    
+    .actions{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    
+    button{
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    button:active::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    button.primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    button.secondary{
+      background: var(--card);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    
+    button.secondary:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    button.ghost{
+      background: transparent;
+      color: var(--text-secondary);
+      border: 2px solid var(--border);
+    }
+    
+    button.ghost:hover {
+      background: var(--card-secondary);
+      border-color: var(--text-secondary);
+      transform: translateY(-2px);
+    }
+    
+    .divider {
+      margin: 32px 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    
+    .candidate-section {
+      background: var(--card-secondary);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    
+    .output{
+      margin-top: 32px;
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    .output h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .output h3::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--success);
+      color: white;
+      border-radius: 50%;
+      font-size: 18px;
+    }
+    
+    pre.email{
+      white-space: pre-wrap;
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+      color: #e2e8f0;
+      padding: 24px;
+      border-radius: 16px;
+      overflow: auto;
+      line-height: 1.8;
+      font-size: 14px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .note{
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(102, 126, 234, 0.05);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    footer{
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(102, 126, 234, 0.1);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      
+      .card {
+        padding: 24px;
+        border-radius: 20px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .row {
+        grid-template-columns: 1fr;
+      }
+      
+      .actions {
+        flex-direction: column;
+      }
+      
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>✉️ Generador de Correos</h1>
+        <p class="lead">Crea correos profesionales de agradecimiento personalizados en segundos</p>
+      </div>
+
+      <form id="form" onsubmit="event.preventDefault(); generateEmail();">
+        <div class="form-section">
+          <div class="section-title">Configuración General</div>
+          <div class="row">
+            <div class="form-group">
+              <label for="language">🌐 Idioma</label>
+              <select id="language">
+                <option value="es">Español</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gender">👤 Género del candidato</label>
+              <select id="gender">
+                <option value="neutral">Neutro</option>
+                <option value="male">Masculino</option>
+                <option value="female">Femenino</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">Información del Candidato</div>
+          <div class="row">
+            <div class="form-group">
+              <label for="candidate_name">Nombre completo</label>
+              <input id="candidate_name" type="text" placeholder="Ej.: María Pérez" required />
+            </div>
+            <div class="form-group">
+              <label for="position">Puesto / Posición</label>
+              <input id="position" type="text" placeholder="Ej.: Analista de Talento" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">Información del Reclutador</div>
+          <div class="row">
+            <div class="form-group">
+              <label for="recruiter_name">Nombre del reclutador</label>
+              <input id="recruiter_name" type="text" placeholder="Ej.: Venancio Flores" />
+            </div>
+            <div class="form-group">
+              <label for="recruiter_title">Puesto del reclutador</label>
+              <input id="recruiter_title" type="text" placeholder="Ej.: HR Business Partner" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="company">🏢 Nombre de la compañía</label>
+            <input id="company" type="text" placeholder="Ej.: Acme S.A." />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">Personalización<span class="badge">Opcional</span></div>
+          <div class="form-group">
+            <label for="feedback">💬 Retroalimentación personalizada</label>
+            <textarea id="feedback" placeholder="Ej.: Tu experiencia en reclutamiento masivo y tu manejo de ATS fueron aspectos muy destacables..."></textarea>
+          </div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="extra_note">📝 Mensaje adicional</label>
+            <textarea id="extra_note" placeholder="Cualquier texto adicional que desees incluir al final del correo"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">✨ Generar Correo</button>
+          <button type="button" class="secondary" onclick="fillExample()">📋 Ver Ejemplo</button>
+          <button type="button" class="ghost" onclick="clearForm()">🗑️ Limpiar Todo</button>
+        </div>
+      </form>
+
+      <div class="divider"></div>
+
+      <div class="candidate-section">
+        <div class="section-title">📊 Control de Candidatos</div>
+        <div class="actions" style="margin-top: 16px;">
+          <button class="secondary" onclick="viewCandidateList()">👁️ Ver Listado</button>
+          <button class="ghost" onclick="downloadCandidateList()">💾 Descargar (.txt)</button>
+          <button class="ghost" onclick="clearCandidateList()">🗑️ Borrar Listado</button>
+        </div>
+        <div id="candidateListView" style="display:none;margin-top:16px;">
+          <pre class="email" id="candidateListText" style="max-height:300px;overflow:auto;"></pre>
+          <p class="note" id="candidateCount"></p>
+        </div>
+      </div>
+
+      <div class="output" id="output" style="display:none;">
+        <h3>Correo Generado</h3>
+        <pre class="email" id="emailText" aria-label="Correo generado"></pre>
+
+        <div class="actions" style="margin-top:16px;">
+          <button class="primary" onclick="copyEmail()">📋 Copiar al Portapapeles</button>
+          <button class="secondary" onclick="downloadEmail()">💾 Descargar (.txt)</button>
+        </div>
+
+        <p class="note">✅ Correo listo para copiar y enviar. Puedes pegarlo directamente en tu cliente de correo.</p>
+      </div>
+
+      <footer>Creado por Venancio Flores</footer>
+    </div>
+  </div>
+
+<script>
+let candidateHistory = [];
+
+function generateEmail(){
+  const candidate = document.getElementById('candidate_name').value.trim();
+  const position = document.getElementById('position').value.trim();
+  const recruiter = document.getElementById('recruiter_name').value.trim() || '[nombre del reclutador]';
+  const recruiterTitle = document.getElementById('recruiter_title').value.trim() || '[puesto del reclutador]';
+  const company = document.getElementById('company').value.trim() || '[nombre de la compañía]';
+  const extra = document.getElementById('extra_note').value.trim();
+  const feedback = document.getElementById('feedback').value.trim();
+  const language = document.getElementById('language').value;
+  const gender = document.getElementById('gender').value;
+
+  // Guardar candidato en el historial
+  const now = new Date();
+  candidateHistory.push({
+    name: candidate,
+    position: position,
+    date: now.toLocaleDateString('es-MX'),
+    time: now.toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'})
+  });
+
+  let subject, body;
+
+  if(language === 'en'){
+    subject = 'Subject: Thank you for your participation in the process';
+    
+    let greeting = gender === 'male' ? 'Dear' : gender === 'female' ? 'Dear' : 'Hello';
+    
+    body = `${subject}
+
+${greeting} ${candidate},
+
+Thank you very much for your time and for participating in our recruitment process for the ${position} position. It was a pleasure learning more about your background, your skills, and everything you have to offer.
+`;
+
+    if(feedback){
+      body += `\n${feedback}\n`;
+    }
+
+    body += `
+We want you to know that your profile is truly valuable to us. Although on this occasion we have decided to move forward with another candidate, we will be keeping your information on file to consider you for future opportunities that align with your experience.
+
+We sincerely appreciate the interest you showed in joining our team, and we wish you great success in your professional endeavors.
+
+Let's stay in touch.
+
+Warm regards,
+${recruiter}
+${recruiterTitle}
+${company}
+`;
+  } else {
+    subject = 'Asunto: Gracias por tu participación en el proceso';
+    
+    body = `${subject}
+
+Hola ${candidate},
+
+Muchas gracias por tu tiempo y por participar en nuestro proceso de reclutamiento para la posición ${position}. Ha sido un gusto conocer más sobre tu trayectoria, tus habilidades y lo que puedes aportar.
+`;
+
+    if(feedback){
+      body += `\n${feedback}\n`;
+    }
+
+    body += `
+Queremos que sepas que tu perfil es muy valioso para nosotros. Aunque en esta ocasión hemos decidido avanzar con otro candidato, estaremos conservando tu información para considerarte en futuras oportunidades que se ajusten a tu experiencia.
+
+Agradecemos sinceramente el interés que mostraste en formar parte de nuestro equipo y te deseamos mucho éxito en tus proyectos profesionales.
+
+Quedamos en contacto.
+
+Un abrazo,
+${recruiter}
+${recruiterTitle}
+${company}
+`;
+  }
+
+  if(extra){
+    body += `\n${extra}\n`;
+  }
+
+  document.getElementById('emailText').textContent = body;
+  document.getElementById('output').style.display = 'block';
+  document.getElementById('output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function copyEmail(){
+  const emailText = document.getElementById('emailText').textContent;
+  navigator.clipboard.writeText(emailText)
+    .then(()=> alert('✅ Correo copiado al portapapeles exitosamente'))
+    .catch(()=> alert('❌ No fue posible copiar automáticamente. Por favor, copia el texto manualmente.'));
+}
+
+function downloadEmail(){
+  const emailText = document.getElementById('emailText').textContent;
+  const blob = new Blob([emailText], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'correo_agradecimiento.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearForm(){
+  if(confirm('¿Estás seguro de que deseas limpiar todos los campos?')){
+    document.getElementById('form').reset();
+    document.getElementById('output').style.display = 'none';
+  }
+}
+
+function fillExample(){
+  document.getElementById('candidate_name').value = 'María Pérez';
+  document.getElementById('position').value = 'Analista de Talento';
+  document.getElementById('recruiter_name').value = 'Venancio Flores';
+  document.getElementById('recruiter_title').value = 'HR Business Partner';
+  document.getElementById('company').value = 'Acme S.A.';
+  document.getElementById('extra_note').value = '';
+  document.getElementById('feedback').value = 'Tu experiencia en reclutamiento masivo y tu manejo de ATS fueron aspectos muy destacables.';
+  document.getElementById('gender').value = 'female';
+
+  generateEmail();
+}
+
+function viewCandidateList(){
+  if(candidateHistory.length === 0){
+    alert('📋 No hay candidatos registrados aún.');
+    return;
+  }
+
+  let listText = '═══════════════════════════════════════════════════════════\n';
+  listText += '           LISTADO DE CANDIDATOS CONTACTADOS\n';
+  listText += '═══════════════════════════════════════════════════════════\n\n';
+
+  candidateHistory.forEach((c, i) => {
+    listText += `${i + 1}. ${c.name}\n`;
+    listText += `   Puesto: ${c.position}\n`;
+    listText += `   Fecha: ${c.date} - ${c.time}\n`;
+    listText += `───────────────────────────────────────────────────────────\n`;
+  });
+
+  listText += `\nTotal de candidatos: ${candidateHistory.length}`;
+
+  document.getElementById('candidateListText').textContent = listText;
+  document.getElementById('candidateCount').textContent = `📊 Total registrado: ${candidateHistory.length} candidato(s)`;
+  document.getElementById('candidateListView').style.display = 'block';
+}
+
+function downloadCandidateList(){
+  if(candidateHistory.length === 0){
+    alert('📋 No hay candidatos registrados para descargar.');
+    return;
+  }
+
+  let listText = '═══════════════════════════════════════════════════════════\n';
+  listText += '           LISTADO DE CANDIDATOS CONTACTADOS\n';
+  listText += '═══════════════════════════════════════════════════════════\n\n';
+
+  candidateHistory.forEach((c, i) => {
+    listText += `${i + 1}. ${c.name}\n`;
+    listText += `   Puesto: ${c.position}\n`;
+    listText += `   Fecha: ${c.date} - ${c.time}\n`;
+    listText += `───────────────────────────────────────────────────────────\n`;
+  });
+
+  listText += `\nTotal de candidatos: ${candidateHistory.length}`;
+
+  const blob = new Blob([listText], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'listado_candidatos.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearCandidateList(){
+  if(confirm('⚠️ ¿Estás seguro de que quieres borrar todo el listado de candidatos? Esta acción no se puede deshacer.')){
+    candidateHistory = [];
+    document.getElementById('candidateListView').style.display = 'none';
+    alert('✅ Listado borrado exitosamente.');
+  }
+}
+</script>
+</body>
+</html>
